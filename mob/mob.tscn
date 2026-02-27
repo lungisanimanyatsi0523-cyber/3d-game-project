@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://blavlmtbpnkmc"]
+
+[ext_resource type="PackedScene" uid="uid://b3w2vp0dbsfa4" path="res://mob/bat/bat_model.glb" id="1_7b8ug"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6jlfs"]
+radius = 0.4
+
+[node name="Mob" type="RigidBody3D"]
+gravity_scale = 0.0
+
+[node name="bat_model" parent="." instance=ExtResource("1_7b8ug")]
+
+[node name="Skeleton3D" parent="bat_model/Armature" index="0"]
+bones/0/position = Vector3(0, -0.0182039, 0)
+bones/1/rotation = Quaternion(0.0392504, 0.114501, -0.620015, 0.775197)
+bones/2/rotation = Quaternion(-0.13531, -0.0460364, 0.320329, 0.936462)
+bones/3/rotation = Quaternion(-0.203414, -0.00146995, 0.235449, 0.95036)
+bones/4/rotation = Quaternion(0.0392504, -0.114501, 0.620015, 0.775197)
+bones/5/rotation = Quaternion(-0.13531, 0.0460364, -0.320329, 0.936462)
+bones/6/rotation = Quaternion(-0.203414, 0.00146995, -0.235449, 0.95036)
+bones/7/position = Vector3(0.130992, -0.227392, -0.0878515)
+bones/7/rotation = Quaternion(0.261968, 0.0834551, 0.265751, 0.924004)
+bones/8/rotation = Quaternion(3.61685e-08, 0.552362, 0.833604, 2.44138e-08)
+bones/10/position = Vector3(-0.130992, -0.227392, -0.0878515)
+bones/10/rotation = Quaternion(0.261968, -0.0834551, -0.265751, 0.924004)
+bones/11/rotation = Quaternion(2.38566e-08, 0.552362, 0.833604, 3.80221e-08)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_6jlfs")
+
+[editable path="bat_model"]

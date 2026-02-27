@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://fev5lddq3pc0"]
+
+[ext_resource type="Script" uid="uid://biocmd6l550af" path="res://player/bullets_3d.gd" id="1_sabin"]
+[ext_resource type="PackedScene" uid="uid://jeerxtm2txvl" path="res://player/projectile/projectile_3d.tscn" id="1_y2j4h"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sabin"]
+radius = 0.2
+
+[node name="Bullets3D" type="Area3D"]
+transform = Transform3D(-1, 0, 8.9407e-08, 0, 1, 0, -8.9407e-08, 0, -1, 0, 0, 0)
+top_level = true
+script = ExtResource("1_sabin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+shape = SubResource("SphereShape3D_sabin")
+
+[node name="projectile3D" parent="." instance=ExtResource("1_y2j4h")]
+transform = Transform3D(-8.39256e-09, 0, 0.192, 0, 0.192, 0, -0.192, 0, -8.39256e-09, 0, 0, 0)

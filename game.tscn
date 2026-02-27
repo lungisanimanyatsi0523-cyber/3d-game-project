@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0lrg8aqygxs1"]
+
+[ext_resource type="PackedScene" uid="uid://c48s4h0gi33ta" path="res://player/player.tscn" id="1_80nbo"]
+[ext_resource type="Material" uid="uid://0ee8xsnj3hd0" path="res://level/platform.tres" id="1_feb5d"]
+[ext_resource type="Material" uid="uid://yp77edjrm6nn" path="res://level/bridge.tres" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://blavlmtbpnkmc" path="res://mob/mob.tscn" id="4_fc0e3"]
+
+[sub_resource type="Environment" id="Environment_e2o6t"]
+background_mode = 1
+background_color = Color(0.199855, 0.764761, 0.865754, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.791534, 0.586461, 0.628873, 1)
+tonemap_mode = 2
+tonemap_white = 1.67
+fog_enabled = true
+fog_light_color = Color(0.0263759, 0.446062, 0.599815, 1)
+fog_sky_affect = 0.15
+fog_height = -0.4
+fog_height_density = 0.3537
+
+[node name="Game" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -5.28054, 1)
+use_collision = true
+size = Vector3(10, 10, 10)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -5.28054, 1)
+use_collision = true
+size = Vector3(10, 10, 16)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -2.78054, 19.5)
+use_collision = true
+size = Vector3(13, 5, 15)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, -0.780542, -0.2)
+use_collision = true
+size = Vector3(3, 1, 4)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, -0.780542, 10.3)
+use_collision = true
+size = Vector3(3, 1, 3)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, -0.780542, 18.3)
+use_collision = true
+size = Vector3(4, 1, 3)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, -0.780542, 8.3)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.300001, -0.780542, 8.3)
+use_collision = true
+size = Vector3(2, 1, 5)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, -0.780542, -0.7)
+use_collision = true
+size = Vector3(1, 1, 3)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, -1.78054, -0.7)
+use_collision = true
+size = Vector3(2, 1, 3)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -2.28054, 21)
+use_collision = true
+size = Vector3(24, 4, 20)
+material = ExtResource("1_feb5d")
+
+[node name="Player" parent="." instance=ExtResource("1_80nbo")]
+transform = Transform3D(-0.913048, 0, -0.407852, 0, 1, 0, 0.407852, 0, -0.913048, -0.122353, 0, 2.05216)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-4.2222e-08, 0.5, -0.866025, 1.13133e-08, 0.866025, 0.5, 1, 1.13133e-08, -4.2222e-08, 0, 4, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e2o6t")
+
+[node name="Mob" parent="." instance=ExtResource("4_fc0e3")]
+transform = Transform3D(-0.97818, 0, 0.207758, 0, 1, 0, -0.207758, 0, -0.97818, -0.293609, 1.03291, 8.42418)
